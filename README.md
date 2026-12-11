@@ -8,6 +8,6 @@ Interactive catchment maps from the Water Research Observatory (WRO) Catchment I
 
 Each map is a single self-contained HTML page (Leaflet). The maps are built by the pipeline in the (private) catchment-cis repository and copied here; please don't edit them by hand.
 
-**Data sources:** Department of Water and Sanitation (water quality, RQOs, Green Drop 2025), HydroRIVERS (Lehner & Grill 2013), Sentinel-2 (ESA Copernicus), OpenStreetMap contributors (ODbL), CWAC (FitzPatrick Institute), miniSASS (GroundTruth), WRO citizen science. Basemaps © Esri. The effluent share of river flow is modelled and indicative only.
+**Data sources:** Department of Water and Sanitation (water quality, RQOs, Green Drop 2025), HydroRIVERS (Lehner & Grill 2013), PES/EIS 2013 (DWS, via the WRC Mine Water Atlas), Sentinel-2 (ESA Copernicus), OpenStreetMap contributors (ODbL), CWAC (FitzPatrick Institute), miniSASS (GroundTruth), WRO citizen science. Basemaps © Esri. The effluent share of river flow is modelled and indicative only.
 
 Contact: Dr Michael van der Laan, ARC-NRE (vanderlaanm@arc.agric.za)
