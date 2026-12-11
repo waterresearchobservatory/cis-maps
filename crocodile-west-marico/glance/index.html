@@ -1,78 +1,142 @@
 <!DOCTYPE html>
 <html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crocodile (West) and Marico – catchment at a glance</title>
+<title>Crocodile (West) and Marico – the catchment at a glance</title>
 <style>
-  :root { --text:#191919; --muted:#666; --grid:#e6e6e6; --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --blue:#257de0; }
+  :root { --text:#191919; --muted:#666; --grid:#e6e6e6; --good:#0aac23; --critical:#dc3c3d; --blue:#257de0; --soft:#f6f7f9; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:20px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); background:#fff; font-size:14px; line-height:1.45; }
-  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:28px 0 4px; }
+  body { margin:0; padding:20px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); background:#fff; font-size:15px; line-height:1.5; }
+  h1 { font-size:23px; margin:0 0 4px; } h2 { font-size:18px; margin:32px 0 4px; }
   .sub { color:var(--muted); margin:0 0 16px; }
   .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .tile { border:1px solid var(--grid); border-radius:8px; padding:14px 16px; }
-  .tile .v { font-size:28px; font-weight:700; letter-spacing:-0.5px; }
-  .tile .l { font-weight:600; margin-top:2px; }
-  .tile .n { color:var(--muted); font-size:12px; margin-top:6px; }
-  @media (max-width:760px) { .tiles { grid-template-columns:1fr; } body { padding:12px; } }
+  .tile { background:var(--soft); border-radius:10px; padding:16px 18px; }
+  .tile .v { font-size:18px; font-weight:700; line-height:1.3; }
+  .tile .n { color:#444; font-size:14px; margin-top:8px; }
   .wrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; min-width:720px; }
-  th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; border-bottom:1px solid var(--grid); padding:6px 8px; }
-  td { border-bottom:1px solid var(--grid); padding:7px 8px; vertical-align:top; }
-  tr:hover td { background:#f7f7f7; }
-  td.ru { white-space:nowrap; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; }
+  td { border-bottom:1px solid var(--grid); padding:8px; vertical-align:top; }
+  tr.area td { border-bottom:none; padding:18px 8px 4px; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); }
+  td.nm { width:40%; }
   .st { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-weight:600; }
   .st b { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font-size:11px; }
-  .st.good b { background:var(--good); } .st.serious b { background:var(--serious); } .st.critical b { background:var(--critical); }
-  .notes { color:var(--muted); font-size:12px; margin-top:12px; }
+  .st.good b { background:var(--good); } .st.critical b { background:var(--critical); }
+  .why { color:#444; font-size:14px; } .why span { font-weight:600; color:var(--text); }
+  .explain { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px; }
+  .explain div { border-left:3px solid var(--blue); padding:2px 0 2px 12px; font-size:14px; color:#444; }
+  .explain b { color:var(--text); display:block; }
+  details { margin-top:28px; border-top:1px solid var(--grid); padding-top:12px; }
+  summary { cursor:pointer; font-weight:600; color:var(--blue); }
+  details ul { font-size:13px; color:#444; padding-left:18px; }
+  details table { font-size:13px; min-width:720px; } details th { text-align:left; font-size:12px; color:var(--muted); border-bottom:1px solid var(--grid); padding:6px 8px; }
+  td.ru { white-space:nowrap; color:var(--muted); }
+  .notes { color:var(--muted); font-size:12px; }
   a { color:var(--blue); }
-  .cta { display:inline-block; margin-top:14px; padding:8px 14px; border-radius:6px; background:var(--blue); color:#fff; text-decoration:none; font-weight:600; }
+  .cta { display:inline-block; margin-top:18px; padding:9px 16px; border-radius:6px; background:var(--blue); color:#fff; text-decoration:none; font-weight:600; }
+  @media (max-width:760px) { .tiles, .explain { grid-template-columns:1fr; } body { padding:12px; } td.nm { width:auto; }
+    tr:not(.area) td { display:block; border-bottom:none; padding:2px 8px; } tr:not(.area) td:last-child { border-bottom:1px solid var(--grid); padding-bottom:10px; } }
 </style></head>
 <body>
-<h1>Crocodile (West) and Marico – catchment at a glance</h1>
-<p class="sub">Headline indicators from the WRO Catchment Information System. Updated 11 December 2026.</p>
+<h1>Crocodile (West) and Marico – the catchment at a glance</h1>
+<p class="sub">How healthy is the water, and why? Updated 11 December 2026.</p>
 <div class="tiles">
-<div class="tile"><div class="v">71 of 85</div><div class="l">RQO tests not met</div><div class="n">at 23 of 25 resource units; 45 DWS stations, assessment periods 2019–2025</div></div>
-<div class="tile"><div class="v">46 of 71</div><div class="l">failures linked to wastewater</div><div class="n">confirmed or probable; 30 of 42 works at high or critical Green Drop risk (2025)</div></div>
-<div class="tile"><div class="v">904 km</div><div class="l">of river below high-risk works</div><div class="n">446 km where treated effluent is more than half the mean flow (modelled)</div></div>
-<div class="tile"><div class="v">71%</div><div class="l">of mean inflow to Hartbeespoort Dam is effluent</div><div class="n">modelled from works flows and HydroRIVERS mean discharge; indicative only</div></div>
-<div class="tile"><div class="v">+0.28 °C</div><div class="l">per decade, mean temperature</div><div class="n">14 ARC stations with 15 or more years, 2001–2026 (p = 0.04)</div></div>
-<div class="tile"><div class="v">32 of 54</div><div class="l">quaternaries with current water quality data</div><div class="n">a DWS sample in the last two years; latest sample 3 September 2025</div></div>
+<div class="tile"><div class="v">Most rivers and dams miss their water quality targets</div><div class="n">23 of the 25 river and dam sections that are tested miss at least one target set by the Department of Water and Sanitation.</div></div>
+<div class="tile"><div class="v">Sewage works are the main cause</div><div class="n">Poorly treated water from sewage works is a known or likely cause in 46 of the 71 missed targets. 30 of the 42 sewage works are rated high or critical risk.</div></div>
+<div class="tile"><div class="v">904 km of river flow below struggling sewage works</div><div class="n">On 446 km of these rivers, more than half of the water in an average year comes from sewage works.</div></div>
+<div class="tile"><div class="v">About 7 in 10 litres flowing into Hartbeespoort Dam come from sewage works</div><div class="n">An estimate for an average year, worked out from the volumes the works release and the natural river flow.</div></div>
+<div class="tile"><div class="v">It is getting warmer</div><div class="n">Average temperatures have risen by about 0.7 °C since 2001, measured at 14 weather stations.</div></div>
+<div class="tile"><div class="v">Some areas are not being monitored</div><div class="n">Only 32 of the 54 sub-catchments had a water sample tested in the last two years. The gaps are biggest in the Marico.</div></div>
 </div>
 
-<h2>Report card by resource unit</h2>
-<p class="sub">Do the rivers and dams meet their resource quality objectives (RQOs, gazetted by DWS)? Reasons are rated
-confirmed, probable or suspected from the pressures upstream; only the strongest are shown.</p>
+<h2>Does the water meet its targets?</h2>
+<p class="sub">The Department of Water and Sanitation sets water quality targets for each stretch of river and each dam.
+This is how each one did in its latest tests.</p>
+<div class="wrap"><table><tbody>
+<tr class="area"><td colspan="3">Johannesburg, Pretoria and the upper Crocodile</td></tr>
+<tr><td class="nm">Rietvlei Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Upper Pienaars River and Edendalespruit to Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: sewage works (known); homes without sewer connections (likely).</div></td></tr>
+<tr><td class="nm">Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Upper and middle Apies, Skinnerspruit, Pienaars below Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Jukskei, Klein Jukskei, Modderfonteinspruit</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: homes without sewer connections (likely).</div></td></tr>
+<tr><td class="nm">Upper Crocodile River and Bloubankspruit</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: mines (known); sewage works (known).</div></td></tr>
+<tr><td class="nm">Crocodile River from Jukskei confluence to Hartbeespoort Dam; Swartspruit</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: mines (known); sewage works (known).</div></td></tr>
+<tr><td class="nm">Hartbeespoort Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (likely).</div></td></tr>
+<tr class="area"><td colspan="3">Magaliesberg rivers</td></tr>
+<tr><td class="nm">Magalies, Klein Magalies, Bloubank, Skeerpoort rivers</td><td><span class="st good"><b>✓</b>Meets targets</span></td><td></td></tr>
+<tr class="area"><td colspan="3">Crocodile River, Hartbeespoort to Roodekopjes</td></tr>
+<tr><td class="nm">Crocodile River from Hartbeespoort Dam to Roodekopjes Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Roodekopjes Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr class="area"><td colspan="3">Hex and Elands rivers (Rustenburg)</td></tr>
+<tr><td class="nm">Buffelspoort Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: possibly mines, homes without sewer connections.</div></td></tr>
+<tr><td class="nm">Olifantsnek Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: not yet known.</div></td></tr>
+<tr><td class="nm">Hex River from Olifantsnek Dam to Bospoort Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: homes without sewer connections (likely).</div></td></tr>
+<tr><td class="nm">Bospoort Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: homes without sewer connections (likely).</div></td></tr>
+<tr><td class="nm">Vaalkop Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (likely).</div></td></tr>
+<tr class="area"><td colspan="3">Klein and Groot Marico</td></tr>
+<tr><td class="nm">Klein Maricopoort Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (likely).</div></td></tr>
+<tr><td class="nm">Klein Marico from Klein Maricopoort Dam to Kromellenboog Dam</td><td><span class="st good"><b>✓</b>Meets targets</span></td><td></td></tr>
+<tr><td class="nm">Marico-Bosveld Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: not yet known.</div></td></tr>
+<tr class="area"><td colspan="3">Lower Marico (Molatedi Dam)</td></tr>
+<tr><td class="nm">Molatedi Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (likely).</div></td></tr>
+<tr class="area"><td colspan="3">Bierspruit (Northam)</td></tr>
+<tr><td class="nm">Bierspruit below Bierspruit Dam to Crocodile</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: sewage works (likely).</div></td></tr>
+<tr class="area"><td colspan="3">Lower Crocodile River</td></tr>
+<tr><td class="nm">Crocodile River from Roodekopjes Dam to Sand River confluence</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Sand River to the Crocodile and Bierspruit confluence</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+<tr><td class="nm">Lower Crocodile from Bierspruit confluence to the Limpopo</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too salty and too many nutrients.</span> Cause: sewage works (known); factories and smelters (likely); mines (likely).</div></td></tr>
+<tr class="area"><td colspan="3">Moretele River and Klipvoor Dam</td></tr>
+<tr><td class="nm">Klipvoor Dam</td><td><span class="st critical"><b>✕</b>Misses targets</span></td><td><div class="why"><span>Too many nutrients.</span> Cause: sewage works (known).</div></td></tr>
+</tbody></table></div>
+
+<h2>What the words mean</h2>
+<div class="explain">
+  <div><b>Too many nutrients</b>Nitrogen and phosphorus, mostly from sewage. They feed algae and water hyacinth, which can make dams green, smelly and costly to treat for drinking.</div>
+  <div><b>Too salty</b>Dissolved salts, often from mines, factories or sewage. Salty water harms crops, pipes and the animals and plants that live in the river.</div>
+  <div><b>Known, likely, possible</b>How sure we are of a cause: <i>known</i> means it was measured at the source, <i>likely</i> that the evidence points strongly to it, <i>possible</i> that it is upstream but not yet proven.</div>
+</div>
+<a class="cta" href="https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/" target="_blank" rel="noopener">Explore the interactive map</a>
+
+<details>
+<summary>For specialists: methods and technical results</summary>
+<ul>
+<li>Targets: resource quality objectives (RQOs), Government Gazette 42775 (2019); 71 of 85 tests failed at 23 of 25 resource units; 45 DWS stations; assessment periods 2019–2025.</li>
+<li>Causes: rule-based attribution (confirmed or probable) of failing tests to upstream pressures; Green Drop 2025 cumulative risk ratings for 42 works.</li>
+<li>River length: HydroRIVERS reaches downstream of works traced to the first dam; effluent share = effluent / (mean discharge + effluent).</li>
+<li>Hartbeespoort Dam: modelled effluent share of mean inflow 71%.</li>
+<li>Temperature: Sen&#x27;s slope +0.28 °C per decade in the regional anomaly of 14 ARC stations with 15 or more years, 2001–2026 (Mann–Kendall p = 0.04).</li>
+<li>Monitoring: quaternary catchments with a DWS water quality sample in the last two years; latest sample 3 September 2025.</li>
+</ul>
 <div class="wrap"><table>
-<thead><tr><th>Unit</th><th>Resource unit</th><th>RQOs</th><th>Not met</th><th>Likely reasons</th></tr></thead>
+<thead><tr><th>Unit</th><th>Resource unit</th><th>RQO tests</th><th>Not met</th><th>Attribution</th></tr></thead>
 <tbody>
-<tr><td class="ru">1_2</td><td>Rietvlei Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>nitrate, phosphate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">1_4</td><td>Upper Pienaars River and Edendalespruit to Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Fails 8 of 11</span></td><td>nitrate, phosphate, salinity (EC)</td><td>wastewater (confirmed); unsewered settlements (probable)</td></tr>
-<tr><td class="ru">1_5</td><td>Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>nitrate, total phosphorus</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">1_6</td><td>Upper and middle Apies, Skinnerspruit, Pienaars below Roodeplaat Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>phosphate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">1_7</td><td>Jukskei, Klein Jukskei, Modderfonteinspruit</td><td><span class="st critical"><b>✕</b>Fails 6 of 6</span></td><td>nitrate, phosphate, salinity (EC)</td><td>unsewered settlements (probable)</td></tr>
-<tr><td class="ru">1_8</td><td>Upper Crocodile River and Bloubankspruit</td><td><span class="st critical"><b>✕</b>Fails 10 of 10</span></td><td>nitrate, phosphate, salinity (EC)</td><td>mining (confirmed); wastewater (confirmed)</td></tr>
-<tr><td class="ru">1_9</td><td>Crocodile River from Jukskei confluence to Hartbeespoort Dam; Swartspruit</td><td><span class="st critical"><b>✕</b>Fails 6 of 9</span></td><td>nitrate, phosphate, salinity (EC)</td><td>mining (confirmed); wastewater (confirmed)</td></tr>
-<tr><td class="ru">1_10</td><td>Hartbeespoort Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>wastewater (probable)</td></tr>
-<tr><td class="ru">2_2</td><td>Magalies, Klein Magalies, Bloubank, Skeerpoort rivers</td><td><span class="st good"><b>✓</b>Meets all tested</span></td><td>–</td><td>–</td></tr>
-<tr><td class="ru">3_1</td><td>Crocodile River from Hartbeespoort Dam to Roodekopjes Dam</td><td><span class="st critical"><b>✕</b>Fails 4 of 4</span></td><td>nitrate, phosphate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">3_2</td><td>Roodekopjes Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">4_3</td><td>Buffelspoort Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>nitrate, phosphate</td><td>suspected: mining, unsewered settlements</td></tr>
-<tr><td class="ru">4_5</td><td>Olifantsnek Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 2</span></td><td>nitrate</td><td>not identified yet</td></tr>
-<tr><td class="ru">4_6</td><td>Hex River from Olifantsnek Dam to Bospoort Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 4</span></td><td>nitrate, phosphate</td><td>unsewered settlements (probable)</td></tr>
-<tr><td class="ru">4_7</td><td>Bospoort Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>unsewered settlements (probable)</td></tr>
-<tr><td class="ru">4_10</td><td>Vaalkop Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>wastewater (probable)</td></tr>
-<tr><td class="ru">6_2</td><td>Klein Maricopoort Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>wastewater (probable)</td></tr>
-<tr><td class="ru">6_3</td><td>Klein Marico from Klein Maricopoort Dam to Kromellenboog Dam</td><td><span class="st good"><b>✓</b>Meets all tested</span></td><td>–</td><td>–</td></tr>
-<tr><td class="ru">6_8</td><td>Marico-Bosveld Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>not identified yet</td></tr>
-<tr><td class="ru">11a_2</td><td>Molatedi Dam</td><td><span class="st critical"><b>✕</b>Fails 1 of 1</span></td><td>nitrate</td><td>wastewater (probable)</td></tr>
-<tr><td class="ru">12_2</td><td>Bierspruit below Bierspruit Dam to Crocodile</td><td><span class="st critical"><b>✕</b>Fails 8 of 8</span></td><td>phosphate, salinity (EC)</td><td>wastewater (probable)</td></tr>
-<tr><td class="ru">13_1</td><td>Crocodile River from Roodekopjes Dam to Sand River confluence</td><td><span class="st critical"><b>✕</b>Fails 4 of 5</span></td><td>phosphate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">13_2</td><td>Sand River to the Crocodile and Bierspruit confluence</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>nitrate, phosphate</td><td>wastewater (confirmed)</td></tr>
-<tr><td class="ru">13_3</td><td>Lower Crocodile from Bierspruit confluence to the Limpopo</td><td><span class="st critical"><b>✕</b>Fails 3 of 3</span></td><td>nitrate, phosphate, salinity (EC)</td><td>wastewater (confirmed); industry (probable); mining (probable)</td></tr>
-<tr><td class="ru">14_6</td><td>Klipvoor Dam</td><td><span class="st critical"><b>✕</b>Fails 2 of 2</span></td><td>phosphate, total phosphorus</td><td>wastewater (confirmed)</td></tr>
+<tr><td class="ru">1_2</td><td>Rietvlei Dam</td><td>2 of 2 failed</td><td>nitrate, phosphate</td><td>Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">1_4</td><td>Upper Pienaars River and Edendalespruit to Roodeplaat Dam</td><td>8 of 11 failed</td><td>nitrate, phosphate, salinity (EC)</td><td>Wastewater (confirmed); Unsewered settlements (probable)</td></tr>
+<tr><td class="ru">1_5</td><td>Roodeplaat Dam</td><td>2 of 2 failed</td><td>nitrate, total phosphorus</td><td>Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">1_6</td><td>Upper and middle Apies, Skinnerspruit, Pienaars below Roodeplaat Dam</td><td>2 of 2 failed</td><td>phosphate</td><td>Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">1_7</td><td>Jukskei, Klein Jukskei, Modderfonteinspruit</td><td>6 of 6 failed</td><td>nitrate, phosphate, salinity (EC)</td><td>Unsewered settlements (probable); Wastewater (suspected)</td></tr>
+<tr><td class="ru">1_8</td><td>Upper Crocodile River and Bloubankspruit</td><td>10 of 10 failed</td><td>nitrate, phosphate, salinity (EC)</td><td>Mining (confirmed); Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">1_9</td><td>Crocodile River from Jukskei confluence to Hartbeespoort Dam; Swartspruit</td><td>6 of 9 failed</td><td>nitrate, phosphate, salinity (EC)</td><td>Mining (confirmed); Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">1_10</td><td>Hartbeespoort Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Wastewater (probable); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">2_2</td><td>Magalies, Klein Magalies, Bloubank, Skeerpoort rivers</td><td>0 of 3 failed</td><td>–</td><td>–</td></tr>
+<tr><td class="ru">3_1</td><td>Crocodile River from Hartbeespoort Dam to Roodekopjes Dam</td><td>4 of 4 failed</td><td>nitrate, phosphate</td><td>Wastewater (confirmed); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">3_2</td><td>Roodekopjes Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Wastewater (confirmed); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">4_3</td><td>Buffelspoort Dam</td><td>2 of 2 failed</td><td>nitrate, phosphate</td><td>Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">4_5</td><td>Olifantsnek Dam</td><td>1 of 2 failed</td><td>nitrate</td><td>–</td></tr>
+<tr><td class="ru">4_6</td><td>Hex River from Olifantsnek Dam to Bospoort Dam</td><td>2 of 4 failed</td><td>nitrate, phosphate</td><td>Unsewered settlements (probable); Mining (suspected); Wastewater (suspected)</td></tr>
+<tr><td class="ru">4_7</td><td>Bospoort Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Unsewered settlements (probable); Mining (suspected); Wastewater (suspected)</td></tr>
+<tr><td class="ru">4_10</td><td>Vaalkop Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Wastewater (probable); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">6_2</td><td>Klein Maricopoort Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Wastewater (probable); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">6_3</td><td>Klein Marico from Klein Maricopoort Dam to Kromellenboog Dam</td><td>0 of 1 failed</td><td>–</td><td>–</td></tr>
+<tr><td class="ru">6_8</td><td>Marico-Bosveld Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>–</td></tr>
+<tr><td class="ru">11a_2</td><td>Molatedi Dam</td><td>1 of 1 failed</td><td>nitrate</td><td>Wastewater (probable); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">12_2</td><td>Bierspruit below Bierspruit Dam to Crocodile</td><td>8 of 8 failed</td><td>phosphate, salinity (EC)</td><td>Wastewater (probable); Industry (suspected); Mining (suspected); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">13_1</td><td>Crocodile River from Roodekopjes Dam to Sand River confluence</td><td>4 of 5 failed</td><td>phosphate</td><td>Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">13_2</td><td>Sand River to the Crocodile and Bierspruit confluence</td><td>2 of 2 failed</td><td>nitrate, phosphate</td><td>Wastewater (confirmed); Mining (suspected)</td></tr>
+<tr><td class="ru">13_3</td><td>Lower Crocodile from Bierspruit confluence to the Limpopo</td><td>3 of 3 failed</td><td>nitrate, phosphate, salinity (EC)</td><td>Wastewater (confirmed); Industry (probable); Mining (probable); Unsewered settlements (suspected)</td></tr>
+<tr><td class="ru">14_6</td><td>Klipvoor Dam</td><td>2 of 2 failed</td><td>phosphate, total phosphorus</td><td>Wastewater (confirmed); Unsewered settlements (suspected)</td></tr>
 </tbody></table></div>
 <p class="notes">RQO tests compare the statistic set in each gazetted objective (the 95th percentile for salinity; the median, or for
-some nitrate objectives the 95th percentile, for nutrients) of DWS samples in the latest assessment period with the objective. Only resource units with a DWS station and a recent period are shown. Agriculture and other
-diffuse sources are not yet assessed, so “not identified yet” may change. Sources: DWS Water Management System, RQOs and
-Green Drop 2025; ARC weather stations; HydroRIVERS (Lehner &amp; Grill 2013). Full methods in the CIS report.</p>
-<a class="cta" href="https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/" target="_blank" rel="noopener">Open the interactive map</a>
+some nitrate objectives the 95th percentile, for nutrients) of DWS samples in the latest assessment period with the objective.
+Only resource units with a DWS station and a recent period are shown. Agriculture and other diffuse sources are not yet assessed.
+Sources: DWS Water Management System, RQOs and Green Drop 2025; ARC weather stations; HydroRIVERS (Lehner &amp; Grill 2013).
+Full methods in the CIS report (Water Research Observatory).</p>
+</details>
 </body></html>
