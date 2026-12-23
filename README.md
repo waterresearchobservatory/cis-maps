@@ -4,7 +4,7 @@ Interactive catchment maps from the Water Research Observatory (WRO) Catchment I
 
 | Catchment | Map |
 | --- | --- |
-| Crocodile (West) and Marico (A21–A24, A31, A32) | Map: https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/ · At a glance: https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/glance/ · Water health report (prototype): https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/health/ |
+| Crocodile (West) and Marico (A21–A24, A31, A32) | Map: https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/ · At a glance: https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/glance/ · Water health report (prototype): https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/health/ · Monitoring network (prototype): https://waterresearchobservatory.github.io/cis-maps/crocodile-west-marico/monitoring/ |
 
 Each map is a single self-contained HTML page (Leaflet). The maps are built by the pipeline in the (private) catchment-cis repository and copied here; please don't edit them by hand.
 
